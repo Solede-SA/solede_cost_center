@@ -322,9 +322,9 @@ def set_default_cost_center(company):
 
 
 @frappe.whitelist()
-def import_cost_centers(file_name, company, force_delete_gl_entries=0):
+def import_cost_centers(file_name: str, company: str, force_delete_gl_entries: int = 0):
 	"""Main import function"""
-	force_delete_gl_entries = cint(force_delete_gl_entries)
+	frappe.only_for("System Manager")  # cancella i centri di costo dell'azienda e, a richiesta, i suoi movimenti contabili
 
 	# Check for GL entries with cost centers
 	validation = validate_company(company)
